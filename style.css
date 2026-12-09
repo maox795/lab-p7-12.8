@@ -1,0 +1,373 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font-family: Arial,Helvetica,sans-serif;
+  color: #625b70;
+  background: #faf8fc;
+}
+body {
+  margin: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(135deg,#fbf8ff 0%,#fffaf4 34%,#f5fbff 68%,#fff7fb 100%);
+  background-size: 220% 220%;
+  animation: bgShift 28s ease-in-out infinite alternate;
+  user-select: none;
+  position: relative;
+}
+body::before,body::after {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(42px);
+  opacity: .72;
+  transform: translate3d(0,0,0);
+}
+body::before {
+  background: radial-gradient(circle at 20% 24%,#ffd6e680 0,transparent 28%),radial-gradient(circle at 75% 20%,#d7f0ff75 0,transparent 30%),radial-gradient(circle at 60% 80%,#e7ddff7a 0,transparent 30%);
+  animation: driftOne 36s ease-in-out infinite alternate;
+}
+body::after {
+  background: radial-gradient(circle at 82% 68%,#fff0b870 0,transparent 24%),radial-gradient(circle at 24% 76%,#d8ffe670 0,transparent 28%),radial-gradient(circle at 48% 42%,#ffe6f475 0,transparent 26%);
+  animation: driftTwo 44s ease-in-out infinite alternate;
+}
+@keyframes bgShift {
+  0% {
+    background-position: 0% 30%;
+  }
+  100% {
+    background-position: 100% 70%;
+  }
+}
+@keyframes driftOne {
+  0% {
+    transform: translate3d(-2%,0,0) scale(1);
+  }
+  100% {
+    transform: translate3d(3%,-2%,0) scale(1.08);
+  }
+}
+@keyframes driftTwo {
+  0% {
+    transform: translate3d(2%,1%,0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(-3%,3%,0) scale(1.1);
+  }
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible,input:focus-visible {
+  outline: 2px solid #a499c5;
+  outline-offset: 5px;
+}
+[hidden] {
+  display: none !important;
+}
+header {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+nav {
+  display: flex;
+  gap: 9px;
+  pointer-events: auto;
+}
+nav button,#close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ffffff92;
+  box-shadow: 0 6px 22px #8c79ad12,inset 0 1px 0 #fff;
+  border: 1px solid #ffffffcc;
+  font-size: 19px;
+  backdrop-filter: blur(12px);
+}
+nav button:hover {
+  background: #ffffffd6;
+}
+#stage {
+  position: absolute;
+  inset: 22px 24px 142px;
+  touch-action: none;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(180deg,#ffffff26,#ffffff12);
+}
+#hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  color: #aa9fb3;
+  font-size: 13px;
+  letter-spacing: .06em;
+  pointer-events: none;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 #ffffff9f;
+}
+#scan {
+  position: absolute;
+  top: 4%;
+  bottom: 4%;
+  width: 2px;
+  background: linear-gradient(transparent,#b6a9d78a,transparent);
+  box-shadow: 0 0 18px #c3b3e2;
+  pointer-events: none;
+  z-index: 0;
+}
+#effects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+footer {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 4;
+  max-width: 96vw;
+}
+.dock,.transport {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 17px;
+  background: #ffffff8f;
+  border: 1px solid #ffffffd8;
+  border-radius: 28px;
+  box-shadow: 0 12px 36px #8c79ad20,inset 0 1px 0 #ffffff;
+  backdrop-filter: blur(18px);
+}
+.tile {
+  width: 66px;
+  height: 70px;
+  padding: 5px;
+  touch-action: none;
+  cursor: grab;
+  transition: transform .2s;
+}
+.tile:hover {
+  transform: translateY(-5px);
+}
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at 30% 18%,#ffffffb8 0,transparent 46%),linear-gradient(145deg,var(--light),var(--c));
+  box-shadow: inset 0 2px 5px #ffffffb0,inset 0 -5px 10px var(--shade);
+  filter: drop-shadow(0 7px 7px var(--shadow));
+  opacity: .89;
+  pointer-events: none;
+}
+.square .art {
+  border-radius: 19%;
+}
+.circle .art {
+  border-radius: 50%;
+}
+.triangle .art {
+  clip-path: polygon(50% 0,100% 96%,0 96%);
+  border-radius: 20%;
+}
+.capsule .art {
+  width: 65%;
+  margin: auto;
+  border-radius: 50px;
+}
+.cut .art {
+  mask: radial-gradient(ellipse at 0% 50%,transparent 0 37%,black 39%);
+  border-radius: 12%;
+}
+.ring .art {
+  border-radius: 50%;
+  mask: radial-gradient(circle,transparent 0 35%,black 37%);
+}
+.shape {
+  position: absolute;
+  width: clamp(58px,8vw,106px);
+  aspect-ratio: 1;
+  padding: 0;
+  transform: translate(-50%,-50%);
+  touch-action: none;
+  cursor: grab;
+  z-index: 1;
+}
+.shape.dragging {
+  z-index: 3;
+  cursor: grabbing;
+}
+.shape.selected:focus-visible {
+  outline-offset: 8px;
+}
+.ghost {
+  position: fixed;
+  z-index: 20;
+  width: 80px;
+  height: 80px;
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+}
+.transport {
+  gap: 10px;
+  padding: 12px;
+}
+#play {
+  height: 54px;
+  width: 54px;
+  border-radius: 50%;
+  background: linear-gradient(145deg,#e8dff9,#cfc2e9);
+  box-shadow: inset 0 2px 3px #fff9,0 5px 12px #cbb9df65;
+  font-size: 20px;
+  color: #65557f;
+}
+.tempo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+}
+input {
+  width: 58px;
+  accent-color: #b2a0d1;
+}
+.burst {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 2px solid var(--mix);
+  transform: translate(-50%,-50%);
+  animation: burst .95s ease-out forwards;
+}
+@keyframes burst {
+  to {
+    transform: translate(-50%,-50%) scale(2.6);
+    opacity: 0;
+  }
+}
+#guide {
+  position: absolute;
+  z-index: 10;
+  right: 24px;
+  top: 72px;
+  width: min(340px,calc(100vw - 40px));
+  padding: 25px 28px;
+  background: #fffef9e8;
+  border: 1px solid #ffffffd8;
+  border-radius: 24px;
+  box-shadow: 0 14px 55px #70608022;
+  backdrop-filter: blur(24px);
+  font-size: 14px;
+  line-height: 1.55;
+}
+#guide h2 {
+  font-size: 19px;
+  font-weight: 500;
+  margin: 0 25px 15px 0;
+}
+#guide p:last-child {
+  margin-bottom: 0;
+}
+#close {
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  box-shadow: none;
+}
+@media (max-width:650px) {
+  header {
+    padding: 14px;
+  }
+  footer {
+    gap: 7px;
+    flex-direction: column;
+    bottom: 12px;
+  }
+  .dock {
+    gap: 5px;
+    padding: 8px 10px;
+  }
+  .tile {
+    width: 46px;
+    height: 48px;
+  }
+  .transport {
+    padding: 6px 12px;
+  }
+  #play {
+    width: 40px;
+    height: 40px;
+  }
+  #stage {
+    inset: 12px 10px 145px;
+  }
+  #guide {
+    right: 15px;
+    top: 58px;
+  }
+}
+.heart .art {
+  clip-path: polygon(50% 96%, 12% 60%, 3% 40%, 3% 24%, 11% 10%, 25% 4%, 39% 8%, 50% 21%, 61% 8%, 75% 4%, 89% 10%, 97% 24%, 97% 40%, 88% 60%);
+  border-radius: 24%;
+}
+.star .art {
+  clip-path: polygon(50% 1%,64% 33%,99% 37%,73% 61%,81% 97%,50% 79%,19% 97%,27% 61%,1% 37%,36% 33%);
+}
+.moon .art {
+  border-radius: 50%;
+  mask: radial-gradient(circle at 76% 27%,transparent 0 45%,black 46%);
+}
+.cloud .art {
+  mask: radial-gradient(circle at 24% 57%,black 0 23%,transparent 24%),radial-gradient(circle at 48% 38%,black 0 30%,transparent 31%),radial-gradient(circle at 76% 57%,black 0 24%,transparent 25%),linear-gradient(black,black) center 72%/64% 30% no-repeat;
+  border-radius: 25%;
+}
+.flower .art {
+  mask: radial-gradient(circle at 50% 24%,black 0 23%,transparent 24%),radial-gradient(circle at 76% 43%,black 0 23%,transparent 24%),radial-gradient(circle at 66% 75%,black 0 23%,transparent 24%),radial-gradient(circle at 34% 75%,black 0 23%,transparent 24%),radial-gradient(circle at 24% 43%,black 0 23%,transparent 24%),radial-gradient(circle at 50% 50%,black 0 24%,transparent 25%);
+}
+@media (max-width:650px) {
+  .tile {
+    width: clamp(28px,9vw,46px);
+    height: clamp(32px,10vw,48px);
+    padding: 3px;
+  }
+  .dock {
+    gap: 3px;
+    padding: 8px;
+  }
+  .transport {
+    gap: 7px;
+  }
+}
+@media (min-width:651px) and (max-width:850px) {
+  .tile {
+    width: 48px;
+    height: 52px;
+  }
+  .dock {
+    gap: 6px;
+    padding: 10px;
+  }
+}

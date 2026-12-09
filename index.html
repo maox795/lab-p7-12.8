@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   P7
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <h1 style="margin:0 auto 0 0;font-size:26px;font-weight:600;letter-spacing:-1px;color:#625b70;">Jellyby</h1>
+   <nav>
+    <button aria-controls="guide" aria-expanded="false" id="help">
+     ?
+    </button>
+    <button aria-label="Mute sound" id="mute" title="Mute sound">
+     ♫
+    </button>
+    <button aria-label="Clear all" id="clear" title="Clear all">
+     ↺
+    </button>
+   </nav>
+  </header>
+  <main aria-label="Music playground" id="stage">
+   <div hidden="" id="scan">
+   </div>
+   <div id="effects">
+   </div>
+   <div id="hint">
+    Drag A Shape To Begin
+   </div>
+  </main>
+  <footer>
+   <div aria-label="Drag or click to add shapes" class="dock" id="palette">
+   </div>
+   <div class="transport">
+    <button aria-label="Play arrangement" id="play">
+     ▶
+    </button>
+    <label class="tempo" title="Tempo">
+     <span>
+      −
+     </span>
+     <input aria-label="Tempo" id="tempo" max="140" min="60" type="range" value="94"/>
+     <span>
+      +
+     </span>
+    </label>
+   </div>
+  </footer>
+  <aside hidden="" id="guide">
+   <button aria-label="Close instructions" id="close">
+    ×
+   </button>
+   <h2>
+    Make a little music.
+   </h2>
+   <p>
+    Drag shapes from the bottom into the open space. Add as many as you like.
+   </p>
+   <p>
+    Tap a shape to hear it. Overlap two shapes to discover a new sound.
+   </p>
+   <p>
+    Press ▶ to play your arrangement from left to right. Higher shapes make higher notes. Move them while the music plays.
+   </p>
+   <p>
+    Double-click a shape to remove it. Space plays or pauses.
+   </p>
+  </aside>
+  <script src="script.js">
+  </script>
+ </body>
+</html>
